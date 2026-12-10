@@ -80,14 +80,12 @@ def test_fit_normalizer_fixes_the_mode_range_so_an_unused_mode_still_normalizes(
     assert dataset.load_images  # restored after the low-dim pass
     one_hots = torch.zeros((4, 14), dtype=torch.float32)
     one_hots[:, 10:] = torch.eye(4)
-    np.testing.assert_allclose(
-        normalizer["action"].normalize(one_hots)[:, 10:].numpy(),
-        2 * np.eye(4) - 1,
-        atol=1e-6,
-    )
-    # The rest of the action as UMI has it: position and gripper fitted, rotation as is.
     actions = torch.tensor(np.concatenate([item["action"] for item in dataset.items]))
-    out = normalizer["action"].normalize(actions).numpy()
+    with torch.no_grad():  # the normalizer's parameters require grad
+        normalized_one_hots = normalizer["action"].normalize(one_hots).numpy()
+        out = normalizer["action"].normalize(actions).numpy()
+    np.testing.assert_allclose(normalized_one_hots[:, 10:], 2 * np.eye(4) - 1, atol=1e-6)
+    # The rest of the action as UMI has it: position and gripper fitted, rotation as is.
     np.testing.assert_allclose(out[:, :3].min(axis=0), -1.0, atol=1e-5)
     np.testing.assert_allclose(out[:, :3].max(axis=0), 1.0, atol=1e-5)
     np.testing.assert_allclose(out[:, 3:9], actions.numpy()[:, 3:9], atol=1e-6)
