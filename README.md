@@ -18,6 +18,21 @@
 
 # 🤖 [RoboManipBaselines](https://isri-aist.github.io/RoboManipBaselines-ProjectPage)
 
+> [!NOTE]
+> **CALL-M fork.** This is Dhanushvarma's fork, used by [RMB_CallM](https://github.com/Dhanushvarma/RMB_CallM) for
+> CALL-M. `master` mirrors isri-aist's master. The default branch, `rtrl_wbcmode`, adds:
+>
+> - **UmiDp**, UMI's diffusion policy (submodule `third_party/universal_manipulation_interface`), with
+>   `--predict_wbc_mode` (the whole-body mode as a 4-way one-hot after UMI's 10 action dimensions, its range fixed to
+>   [0, 1]), `--encoder_lr_scale` (default 0.1, as UMI) and `--sample_every_frame`;
+> - `record_dt`, the demos' median frame period, in each checkpoint's `model_meta_info`;
+> - capability-flag gating for non-arm bodies, mobile-base data keys, the mujoco 3.10.0 pin, and episode videos
+>   saved without copies.
+>
+> Install it as an editable clone with its submodules: UmiDp finds UMI by its path in the repository. Tests for these
+> additions: `python -m pytest tests`. The commit CALL-M's mink path ran is tagged `mink-freeze-2026-12`; unfinished
+> branches are kept as `archive/<branch>` tags.
+
 <a href="https://isri-aist.github.io/RoboManipBaselines-ProjectPage/"><strong>Project Page</strong></a> |
 <a href="https://arxiv.org/abs/2509.17057"><strong>arXiv</strong></a>
 
